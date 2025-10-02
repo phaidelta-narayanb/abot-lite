@@ -52,12 +52,15 @@ FROM server_base AS abot_webapp
 
 RUN echo "abot-webapp" > ./requirements.txt
 
-ENTRYPOINT ["./entrypoint.sh", "uvicorn", "--factory", "abot_webapp:init_app"]
+# Copy streamlit_app.py entrypoint script for the Streamlit server to execute
+COPY ./packages/abot-webapp/streamlit_app.py .
+
+ENTRYPOINT ["./entrypoint.sh", "streamlit", "run", "streamlit_app.py"]
 
 
-##### Target 'agent_toolkit_server' - Build application #####
-FROM server_base AS agent_toolkit_server
+##### Target 'abot_server' - Build application #####
+FROM server_base AS abot_server
 
-RUN echo "agent-toolkit-server" > ./requirements.txt
+RUN echo "abot-server" > ./requirements.txt
 
-ENTRYPOINT ["./entrypoint.sh", "python", "main.py"]
+ENTRYPOINT ["./entrypoint.sh", "uvicorn", "--factory", "abot_server:app"]
