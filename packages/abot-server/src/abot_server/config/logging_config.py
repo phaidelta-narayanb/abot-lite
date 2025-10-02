@@ -2,7 +2,7 @@ import logging
 import logging.config
 import yaml
 from pathlib import Path
-from src.abot.config import settings
+from abot_webapp.config import settings
 
 
 def setup_logging() -> logging.Logger:

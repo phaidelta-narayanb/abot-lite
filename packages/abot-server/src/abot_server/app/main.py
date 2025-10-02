@@ -1,7 +1,7 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
-from src.abot.config import settings, logger
-from src.abot.api.routes import upload
-from src.abot.core.models import FileUploadResponse, FileInfo, ErrorResponse
+from ..config import settings, logger
+from .routes import upload
+from .core.models import FileUploadResponse, FileInfo, ErrorResponse
 
 
 app = FastAPI(

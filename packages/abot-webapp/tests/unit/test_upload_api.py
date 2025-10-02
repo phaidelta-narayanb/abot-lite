@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 from io import BytesIO
 
-from src.abot.api.main import app
+from abot_webapp.api.main import app
 
 # Create test client
 client = TestClient(app)

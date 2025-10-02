@@ -1,6 +1,6 @@
 import pandas as pd
 import logging
-from src.abot.core.models import (
+from ..core.models import (
     ColumnAnalysisResult,
     ColumnClassification,
     QualityIssue,

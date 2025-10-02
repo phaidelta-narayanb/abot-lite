@@ -2,7 +2,7 @@ import streamlit as st
 import requests
 import pandas as pd
 import json
-from src.abot.config import settings
+from abot_webapp.config import settings
 
 st.set_page_config(page_title="Abot", page_icon="🤖", layout="wide")
 

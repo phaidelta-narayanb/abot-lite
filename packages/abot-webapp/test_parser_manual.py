@@ -1,7 +1,7 @@
 import sys; sys.path.append('.')
 import pandas as pd
 from pathlib import Path
-from src.abot.engine.parser import FileParser
+from abot_webapp.engine.parser import FileParser
 
 def create_test_excel():
     """Create a simple test Excel file"""

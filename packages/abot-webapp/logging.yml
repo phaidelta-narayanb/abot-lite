@@ -37,13 +37,13 @@ handlers:
     backupCount: 5
 
 loggers:
-  abot:
+  abot_webapp:
     # Main app logger - logs to console, file, and error file
     level: DEBUG
     handlers: [console, file, error_file]
     propagate: false
   
-  abot.engine:
+  abot_webapp.engine:
     # Engine-specific logger - excludes error file to avoid duplicates
     level: DEBUG
     handlers: [console, file]

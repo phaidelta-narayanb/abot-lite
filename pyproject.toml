@@ -1,0 +1,49 @@
+[project]
+name = "abot-lite"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "abot-webapp",
+    "abot-server",
+    "agent-toolkit-client",
+    "agent-toolkit-schema",
+    "agent-toolkit-server",
+]
+
+[tool]
+# Tool configurations
+
+[tool.uv.sources]
+abot-webapp = { workspace = true }
+abot-server = { workspace = true }
+agent-toolkit-client = { workspace = true }
+agent-toolkit-server = { workspace = true }
+agent-toolkit-schema = { workspace = true }
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+
+[tool.black]
+## Black (formatter)
+
+line-length = 120
+target-version = ['py311']
+include = '\.pyi?$'
+
+
+[tool.flake8]
+## Flake8 (PEP-8 linter)
+ignore = "E203, E266, E501, W503, F403, F401"
+exclude = ".git, __pycache__, venv, .vscode, .mypy_cache, .pytest_cache, build, dist"
+max-line-length = 120
+max-complexity = 18
+select = "B,C,E,F,W,T4,B9"
+accept-encodings = "utf-8"
+inline-quotes = "single"
+max-linenumber = 500
+multiline-quotes = "double"
+
+
+[tool.isort]
+profile = "black"

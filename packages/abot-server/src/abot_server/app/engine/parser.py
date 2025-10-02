@@ -2,8 +2,8 @@ import pandas as pd
 import logging
 from pathlib import Path
 from typing import Dict, Any, Optional
-from src.abot.config import settings
-from src.abot.core.exceptions import FileProcessingError
+from ...config import settings
+from ..core.exceptions import FileProcessingError
 
 
 class FileParser:

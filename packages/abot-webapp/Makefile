@@ -2,10 +2,10 @@
 
 # Development
 dev-api:
-	uvicorn src.abot.api.main:app --reload --host 127.0.0.1 --port 8000
+	uvicorn src.abot_webapp.api.main:app --reload --host 127.0.0.1 --port 8000
 
 dev-ui:
-	python -m streamlit run src/abot/ui/app.py --server.port 8501
+	python -m streamlit run src/abot_webapp/ui/app.py --server.port 8501
 
 dev: dev-api  # Default to API
 
@@ -14,7 +14,7 @@ test:
 	python -m pytest tests/ -v
 
 test-cov:
-	pytest tests/ --cov=src/abot --cov-report=html
+	pytest tests/ --cov=src/abot_webapp --cov-report=html
 
 lint:
 	ruff check src/ tests/

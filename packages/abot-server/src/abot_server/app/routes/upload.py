@@ -2,9 +2,9 @@ from fastapi import APIRouter, UploadFile, File, HTTPException
 from pathlib import Path
 import uuid
 import pandas as pd
-from src.abot.core.models import FileUploadResponse, ErrorResponse, FileInfo
-from src.abot.config import logger, settings
-from src.abot.engine.parser import FileParser
+from ..core.models import FileUploadResponse, ErrorResponse, FileInfo
+from ...config import logger, settings
+from ..engine.parser import FileParser
 
 router = APIRouter(prefix="/upload", tags=["upload"])
 
@@ -66,7 +66,7 @@ async def upload_file(file: UploadFile = File(...)) -> FileUploadResponse:
         path = await save_uploaded_file(file=file)
 
         parser = FileParser()
-        analysis: pd.DataFrame = parser.parse_file(path)
+        analysis = parser.parse_file(path)
 
         return FileUploadResponse(
             success=True,
